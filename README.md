@@ -4,30 +4,40 @@ Proyecto de pruebas API con Karate para Automation Exercise.
 
 ## Qué se implementó
 
-- Validación de productos con `GET /productsList`.
-- Creación, actualización y eliminación de usuarios con `POST /createAccount`, `PUT /updateAccount` y `DELETE /deleteAccount`.
-- Uso de datos dinámicos y validación de respuestas con esquemas Karate.
+- `GET /productsList` para consultar productos.
+- `POST /createAccount` para crear usuarios.
+- `PUT /updateAccount` para actualizar usuarios.
+- `DELETE /deleteAccount` para eliminar usuarios.
+
+## Estructura actual
+
+- `src/test/java/template/products/` -> pruebas de productos.
+- `src/test/java/template/users/` -> pruebas de usuarios separadas por verbo.
+- `src/test/resources/data/users/` -> payloads de usuario.
+- `src/test/resources/schemas/products/` -> esquema de productos.
+- `src/test/resources/schemas/users/` -> esquema de respuestas de usuario.
 
 ## Cómo ejecutarlo
-
-```powershell
-mvn test -Dtest="template.automationexercise.AutomationExerciseRunner"
-```
-
-Para ejecutar todo el proyecto:
 
 ```powershell
 mvn test
 ```
 
-## Estructura principal
+Ejecución por runner:
 
-- `src/test/java/template/automationexercise/` -> feature y runner de la suite actual.
-- `src/test/resources/data/users/` -> payloads de creación y actualización.
-- `src/test/resources/schemas/products/` -> esquema de productos.
-- `src/test/resources/schemas/users/` -> esquema de respuestas de usuario.
+```powershell
+mvn test -Dtest="template.RunAllTests"
+mvn test -Dtest="template.products.ProductsRunner"
+mvn test -Dtest="template.users.CreateAccountRunner"
+mvn test -Dtest="template.users.UpdateAccountRunner"
+mvn test -Dtest="template.users.DeleteAccountRunner"
+```
 
-## Notas
+## Evidencia
 
-- El proyecto usa `karate-config.js` para `baseUrl`.
-- La suite actual está enfocada solo en Automation Exercise.
+![Reporte de ejecución de Karate](image.png)
+
+## Nota
+
+- El proyecto usa `karate-config.js` para definir `baseUrl`.
+- La convención ahora es un feature por endpoint o verbo, con su runner correspondiente.
